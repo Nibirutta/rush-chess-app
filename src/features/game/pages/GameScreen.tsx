@@ -1,11 +1,19 @@
 import { useState } from 'react';
-import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
+import {
+  faChevronUp,
+  faFlag,
+  faGear,
+  faHandshake,
+  faRightFromBracket,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useAuth } from '../../auth';
 import { SiteFooter } from '../../../components/layout/SiteFooter';
 import { SiteHeader } from '../../../components/layout/SiteHeader';
 
 export function GameScreen() {
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
+  const { signOut } = useAuth();
 
   return (
     <div className="app-shell">
@@ -30,6 +38,31 @@ export function GameScreen() {
               aria-hidden="true"
             />
           </button>
+          <div className="game-menu-actions">
+            <button className="game-menu-action" type="button" disabled>
+              <FontAwesomeIcon icon={faGear} aria-hidden="true" />
+              <span>Configurações</span>
+            </button>
+            <button className="game-menu-action" type="button" disabled>
+              <FontAwesomeIcon icon={faHandshake} aria-hidden="true" />
+              <span>Pedir empate</span>
+            </button>
+            <button className="game-menu-action" type="button" disabled>
+              <FontAwesomeIcon icon={faFlag} aria-hidden="true" />
+              <span>Desistir</span>
+            </button>
+            <button
+              className="game-menu-action"
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                void signOut();
+              }}
+            >
+              <FontAwesomeIcon icon={faRightFromBracket} aria-hidden="true" />
+              <span>Sair</span>
+            </button>
+          </div>
         </div>
       </div>
       <SiteFooter />

@@ -2,7 +2,7 @@
   /* DARK COLORS */
   --neutral-dark-color: #664b29;
   --darker-color: #1f150c;
-  --colorful-dark-color: #412d15;
+  --colorful-dark-color: #362510;
 
   /* LIGHT COLORS */
   --contrast-light-color: #cc6f00;
@@ -21,6 +21,8 @@
   --color-surface-logo: var(--neutral-light-color);
   --color-surface-header: var(--darker-color);
   --color-surface-footer: var(--darker-color);
+  --color-surface-menu: var(--darker-color);
+  --color-surface-menu-hover: var(--colorful-dark-color);
   --color-surface-spinner: var(--neutral-dark-color);
   --color-surface-spinner-contrast: var(--contrast-light-color);
   --color-surface-card: var(--darker-color);

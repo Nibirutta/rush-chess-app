@@ -11,13 +11,13 @@
   left: 0;
   height: 24px;
   cursor: pointer;
-  background-color: var(--color-surface-button);
+  background-color: var(--color-surface-menu);
   border-top: 2px solid var(--color-border);
   transition: height 280ms ease;
 }
 
 .game-menu.is-expanded {
-  height: min(15vh, 120px);
+  height: min(12vh, 100px);
 }
 
 .game-menu-toggle {
@@ -29,7 +29,7 @@
   padding: 0;
   color: var(--color-text);
   cursor: pointer;
-  background-color: var(--color-surface-button);
+  background-color: var(--color-surface-menu);
   border: none;
   border-radius: 50%;
   place-items: center;
@@ -37,7 +37,7 @@
 }
 
 .game-menu-toggle::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border: 2px solid var(--color-border);
@@ -48,17 +48,78 @@
 
 .game-menu:hover,
 .game-menu:focus-within {
-  background-color: var(--color-surface-button-hover);
+  background-color: var(--color-surface-menu-hover);
 }
 
 .game-menu:hover .game-menu-toggle,
 .game-menu:focus-within .game-menu-toggle {
-  background-color: var(--color-surface-button-hover);
+  background-color: var(--color-surface-menu-hover);
 }
 
 .game-menu-toggle:focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 1px;
+}
+
+.game-menu-actions {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: min(calc(100% - 1rem), 42rem);
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: clamp(0.35rem, 1.5vw, 0.75rem);
+  margin-inline: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.game-menu.is-expanded .game-menu-actions {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 120ms ease 280ms,
+    visibility 0s linear 280ms;
+}
+
+.game-menu-action {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  max-height: 4.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  color: var(--color-text);
+  cursor: pointer;
+  background-color: var(--color-surface-menu);
+  border: 3px solid var(--color-border);
+  border-radius: 0.9rem;
+}
+
+.game-menu-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.game-menu-action:not(:disabled):hover,
+.game-menu-action:not(:disabled):focus-visible {
+  background-color: var(--color-surface-menu-hover);
+}
+
+.game-menu-action:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.game-menu-action span {
+  font-size: clamp(0.6rem, 2vw, 0.8rem);
+  line-height: 1.1;
+  text-align: center;
 }
 
 .game-menu-icon {
@@ -71,7 +132,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .game-menu,
-  .game-menu-icon {
+  .game-menu-icon,
+  .game-menu-actions {
     transition: none;
   }
 }
