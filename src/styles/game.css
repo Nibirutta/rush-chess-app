@@ -1,6 +1,79 @@
 .game-screen-content {
   position: relative;
+  display: flex;
+  justify-content: center;
   flex: 1;
+}
+
+.game-layout {
+  padding-top: clamp(1.5rem, 5vh, 3rem);
+  margin: 0 auto;
+}
+
+.game-player-card {
+  display: grid;
+  width: min(100%, 42rem);
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  margin-inline: auto;
+  background: var(--color-surface-card);
+  border: 2px solid var(--color-border);
+  border-radius: 2rem;
+  box-shadow: 0 1rem 3rem var(--color-shadow);
+}
+
+.game-player-rank {
+  display: grid;
+  width: 4rem;
+  aspect-ratio: 1;
+  color: var(--color-text-alt);
+  font-size: 2.25rem;
+  place-items: center;
+  background: var(--color-page-background);
+  border: 2px solid var(--color-border);
+  border-radius: 1.25rem;
+}
+
+.game-player-details {
+  display: grid;
+  min-width: 0;
+  gap: 0.6rem;
+}
+
+.game-player-name {
+  margin: 0;
+  color: var(--color-text-alt);
+  text-transform: uppercase;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.game-player-performance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.game-player-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.game-player-stat dt,
+.game-player-stat dd {
+  margin: 0;
 }
 
 .game-menu {
