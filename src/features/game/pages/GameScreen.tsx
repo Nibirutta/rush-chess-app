@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState, type TouchEvent } from 'react';
 import {
+  faChevronLeft,
+  faChevronRight,
   faChevronUp,
   faFlag,
   faGear,
@@ -12,9 +14,43 @@ import { useAuth } from '../../auth';
 import { SiteFooter } from '../../../components/layout/SiteFooter';
 import { SiteHeader } from '../../../components/layout/SiteHeader';
 
+const gameCards = [
+  { title: 'Tabuleiro', placeholder: 'Tabuleiro em breve' },
+  { title: 'Chat', placeholder: 'Chat em breve' },
+  { title: 'Pessoas online', placeholder: 'Pessoas online em breve' },
+];
+
 export function GameScreen() {
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
   const { profile, signOut } = useAuth();
+
+  const changeCard = (direction: -1 | 1) => {
+    setActiveCardIndex(
+      (index) => (index + direction + gameCards.length) % gameCards.length,
+    );
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) {
+      return;
+    }
+
+    const touchEndX = event.changedTouches[0]?.clientX;
+    const distance = (touchEndX ?? touchStartX.current) - touchStartX.current;
+    touchStartX.current = null;
+
+    if (Math.abs(distance) >= 50) {
+      changeCard(distance < 0 ? 1 : -1);
+    }
+  };
+
+  const activeCard = gameCards[activeCardIndex];
 
   return (
     <div className="app-shell">
@@ -47,6 +83,41 @@ export function GameScreen() {
                   <dd>—</dd>
                 </div>
               </dl>
+            </div>
+          </section>
+          <section
+            className="game-mobile-carousel"
+            aria-label="Tabuleiro, chat e pessoas online"
+          >
+            <div
+              className="game-player-card game-carousel-card"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${activeCardIndex + 1} de ${gameCards.length}: ${activeCard.title}`}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              <p className="game-carousel-placeholder">
+                {activeCard.placeholder}
+              </p>
+            </div>
+            <div className="game-carousel-controls">
+              <button
+                className="game-carousel-button"
+                type="button"
+                aria-label="Card anterior"
+                onClick={() => changeCard(-1)}
+              >
+                <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" />
+              </button>
+              <button
+                className="game-carousel-button"
+                type="button"
+                aria-label="Próximo card"
+                onClick={() => changeCard(1)}
+              >
+                <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" />
+              </button>
             </div>
           </section>
         </main>
