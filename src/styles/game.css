@@ -28,6 +28,10 @@
   display: none;
 }
 
+.game-desktop-panels {
+  display: none;
+}
+
 .game-player-rank {
   display: grid;
   width: 4rem;
@@ -205,6 +209,41 @@
 
 .game-menu-icon.is-expanded {
   transform: rotate(180deg);
+}
+
+@media (min-width: 768px) {
+  .game-screen-content {
+    min-height: 0;
+  }
+
+  .game-layout {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: clamp(1rem, 3vh, 2rem);
+    padding-block: clamp(1.5rem, 4vh, 2.8rem) clamp(2.5rem, 6vh, 4rem);
+    margin-inline: auto;
+  }
+
+  .game-desktop-panels {
+    display: grid;
+    height: 100%;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    margin: auto;
+  }
+
+  .game-desktop-board-card,
+  .game-desktop-chat-card {
+    width: 100%;
+    margin: 0;
+  }
+
+  .game-desktop-board-card {
+    aspect-ratio: 1;
+  }
 }
 
 @media (max-width: 767px) {
