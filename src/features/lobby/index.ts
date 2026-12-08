@@ -31,6 +31,12 @@ export type {
 } from './schemas/lobby.schemas';
 export { getMessages } from './services/lobbyApi';
 export { createLobbySocket } from './services/lobbySocket';
+export { LobbySocketProvider } from './lobbySocketProvider';
+export {
+  useLobbySocket,
+  type LobbySocketContextValue,
+  type LobbySocketStatus,
+} from './lobbySocketContext';
 export type {
   LobbySocketAdapter,
   LobbySocketOptions,
