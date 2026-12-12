@@ -1,4 +1,4 @@
-import { useRef, useState, type TouchEvent } from 'react';
+import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import {
   faChevronLeft,
   faChevronRight,
@@ -11,25 +11,86 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useAuth } from '../../auth';
+import challengeIcon from '../../../assets/crossed-swords.png';
+import {
+  useLobbySocket,
+  type OnlinePlayer,
+  type PlayerStatus,
+} from '../../lobby';
 import { SiteFooter } from '../../../components/layout/SiteFooter';
 import { SiteHeader } from '../../../components/layout/SiteHeader';
 
 const gameCards = [
   { title: 'Tabuleiro', placeholder: 'Tabuleiro em breve' },
   { title: 'Chat', placeholder: 'Chat em breve' },
-  { title: 'Pessoas online', placeholder: 'Pessoas online em breve' },
+  { title: 'Pessoas online' },
 ];
+
+const playerStatusLabels: Record<PlayerStatus, string> = {
+  READY: 'Pronto',
+  NOT_READY: 'Não está pronto',
+  AWAITING: 'Aguardando',
+  ON_BATTLE: 'Em partida',
+};
 
 export function GameScreen() {
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [onlinePlayersState, setOnlinePlayersState] = useState<{
+    socket: ReturnType<typeof useLobbySocket>['socket'];
+    players: OnlinePlayer[];
+  }>({ socket: null, players: [] });
   const touchStartX = useRef<number | null>(null);
   const { profile, signOut } = useAuth();
+  const { socket: lobbySocket, status: lobbyStatus } = useLobbySocket();
+  const onlinePlayers =
+    onlinePlayersState.socket === lobbySocket ? onlinePlayersState.players : [];
+
+  useEffect(() => {
+    if (!lobbySocket) {
+      return;
+    }
+
+    const unsubscribeOnlinePlayers = lobbySocket.onOnlinePlayers((players) =>
+      setOnlinePlayersState({ socket: lobbySocket, players }),
+    );
+    const unsubscribePlayerUpdates = lobbySocket.onPlayerUpdate(
+      ({ playerID, status }) => {
+        setOnlinePlayersState((current) => {
+          if (current.socket !== lobbySocket) {
+            return current;
+          }
+
+          return {
+            socket: lobbySocket,
+            players: current.players.map((player) =>
+              player.playerID === playerID ? { ...player, status } : player,
+            ),
+          };
+        });
+      },
+    );
+
+    return () => {
+      unsubscribeOnlinePlayers();
+      unsubscribePlayerUpdates();
+    };
+  }, [lobbySocket]);
 
   const changeCard = (direction: -1 | 1) => {
     setActiveCardIndex(
       (index) => (index + direction + gameCards.length) % gameCards.length,
     );
+  };
+
+  const handleChallenge = (player: OnlinePlayer) => {
+    if (
+      player.playerID !== profile?.id &&
+      player.status === 'READY' &&
+      lobbyStatus === 'connected'
+    ) {
+      lobbySocket?.sendInvite(player.playerID);
+    }
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
@@ -105,16 +166,62 @@ export function GameScreen() {
             aria-label="Tabuleiro, chat e pessoas online"
           >
             <div
-              className="game-player-card game-carousel-card"
+              className={`game-player-card game-carousel-card${activeCardIndex === 2 ? ' game-online-players-card' : ''}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${activeCardIndex + 1} de ${gameCards.length}: ${activeCard.title}`}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <p className="game-carousel-placeholder">
-                {activeCard.placeholder}
-              </p>
+              {activeCardIndex === 2 ? (
+                <>
+                  <h2 className="game-online-title">Jogadores Online</h2>
+                  {onlinePlayers.length === 0 ? (
+                    <p className="game-online-empty">
+                      Nenhum jogador online no momento.
+                    </p>
+                  ) : (
+                    <ul
+                      className="game-online-players"
+                      aria-label="Jogadores conectados"
+                    >
+                      {onlinePlayers.map((player) => (
+                        <li
+                          className="game-online-player"
+                          key={player.playerID}
+                        >
+                          <span
+                            className="game-online-player-status"
+                            data-status={player.status}
+                            role="img"
+                            aria-label={`Status: ${playerStatusLabels[player.status]}`}
+                          />
+                          <span className="game-online-player-name">
+                            {player.nickname}
+                          </span>
+                          <button
+                            className="game-online-challenge"
+                            type="button"
+                            disabled={
+                              player.playerID === profile?.id ||
+                              player.status !== 'READY' ||
+                              lobbyStatus !== 'connected'
+                            }
+                            onClick={() => handleChallenge(player)}
+                            aria-label="Desafiar jogador"
+                          >
+                            <img src={challengeIcon} alt="" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <p className="game-carousel-placeholder">
+                  {activeCard.placeholder}
+                </p>
+              )}
             </div>
             <div className="game-carousel-controls">
               <button
