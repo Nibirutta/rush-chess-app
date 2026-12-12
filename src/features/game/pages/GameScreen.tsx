@@ -9,9 +9,13 @@ import { useOnlinePlayers } from '../hooks/useOnlinePlayers';
 
 export function GameScreen() {
   const { profile, signOut } = useAuth();
-  const { onlinePlayers, lobbyStatus, handleChallenge } = useOnlinePlayers(
-    profile?.id,
-  );
+  const {
+    onlinePlayers,
+    lobbyStatus,
+    currentPlayerStatus,
+    handleChallenge,
+    togglePlayerStatus,
+  } = useOnlinePlayers(profile?.id);
 
   return (
     <div className="app-shell">
@@ -27,7 +31,12 @@ export function GameScreen() {
             onChallenge={handleChallenge}
           />
         </main>
-        <GameMenu onSignOut={signOut} />
+        <GameMenu
+          onSignOut={signOut}
+          playerStatus={currentPlayerStatus}
+          canTogglePlayerStatus={lobbyStatus === 'connected'}
+          onTogglePlayerStatus={togglePlayerStatus}
+        />
       </div>
       <SiteFooter />
     </div>

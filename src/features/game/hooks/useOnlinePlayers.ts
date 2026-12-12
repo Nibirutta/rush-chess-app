@@ -10,6 +10,9 @@ export function useOnlinePlayers(currentPlayerId: string | undefined) {
 
   const onlinePlayers =
     playersState.socket === socket ? playersState.players : [];
+  const currentPlayerStatus = onlinePlayers.find(
+    (player) => player.playerID === currentPlayerId,
+  )?.status;
 
   useEffect(() => {
     if (!socket) {
@@ -52,5 +55,23 @@ export function useOnlinePlayers(currentPlayerId: string | undefined) {
     }
   };
 
-  return { onlinePlayers, lobbyStatus, handleChallenge };
+  const togglePlayerStatus = () => {
+    if (
+      !socket ||
+      lobbyStatus !== 'connected' ||
+      (currentPlayerStatus !== 'READY' && currentPlayerStatus !== 'NOT_READY')
+    ) {
+      return;
+    }
+
+    socket.setPlayerStatus(currentPlayerStatus !== 'READY');
+  };
+
+  return {
+    onlinePlayers,
+    lobbyStatus,
+    currentPlayerStatus,
+    handleChallenge,
+    togglePlayerStatus,
+  };
 }

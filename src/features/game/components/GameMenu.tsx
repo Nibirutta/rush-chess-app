@@ -1,19 +1,77 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   faChevronUp,
+  faCirclePause,
+  faCirclePlay,
   faFlag,
-  faGear,
   faHandshake,
   faRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { PlayerStatus } from '../../lobby';
 
 interface GameMenuProps {
   onSignOut: () => Promise<void>;
+  playerStatus: PlayerStatus | undefined;
+  canTogglePlayerStatus: boolean;
+  onTogglePlayerStatus: () => void;
 }
 
-export function GameMenu({ onSignOut }: GameMenuProps) {
+export function GameMenu({
+  onSignOut,
+  playerStatus,
+  canTogglePlayerStatus,
+  onTogglePlayerStatus,
+}: GameMenuProps) {
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
+  const [isStatusChangeCoolingDown, setIsStatusChangeCoolingDown] =
+    useState(false);
+  const isStatusChangeCoolingDownRef = useRef(false);
+  const cooldownTimeoutRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (cooldownTimeoutRef.current !== null) {
+        window.clearTimeout(cooldownTimeoutRef.current);
+      }
+    },
+    [],
+  );
+
+  const canChangeStatus =
+    canTogglePlayerStatus &&
+    (playerStatus === 'READY' || playerStatus === 'NOT_READY');
+  const statusLabel =
+    playerStatus === 'READY'
+      ? 'Ausentar'
+      : playerStatus === 'NOT_READY'
+        ? 'Retornar'
+        : playerStatus === undefined
+          ? 'Carregando'
+          : 'Indisponível';
+
+  const handleStatusChange = () => {
+    if (!canChangeStatus || isStatusChangeCoolingDownRef.current) {
+      return;
+    }
+
+    isStatusChangeCoolingDownRef.current = true;
+    setIsStatusChangeCoolingDown(true);
+
+    try {
+      onTogglePlayerStatus();
+    } catch (error) {
+      isStatusChangeCoolingDownRef.current = false;
+      setIsStatusChangeCoolingDown(false);
+      throw error;
+    }
+
+    cooldownTimeoutRef.current = window.setTimeout(() => {
+      isStatusChangeCoolingDownRef.current = false;
+      cooldownTimeoutRef.current = null;
+      setIsStatusChangeCoolingDown(false);
+    }, 1000);
+  };
 
   return (
     <div
@@ -35,9 +93,21 @@ export function GameMenu({ onSignOut }: GameMenuProps) {
         />
       </button>
       <div className="game-menu-actions">
-        <button className="game-menu-action" type="button" disabled>
-          <FontAwesomeIcon icon={faGear} aria-hidden="true" />
-          <span>Configurações</span>
+        <button
+          className="game-menu-action"
+          type="button"
+          disabled={!canChangeStatus || isStatusChangeCoolingDown}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleStatusChange();
+          }}
+          aria-label={statusLabel}
+        >
+          <FontAwesomeIcon
+            icon={playerStatus === 'NOT_READY' ? faCirclePlay : faCirclePause}
+            aria-hidden="true"
+          />
+          <span>{statusLabel}</span>
         </button>
         <button className="game-menu-action" type="button" disabled>
           <FontAwesomeIcon icon={faHandshake} aria-hidden="true" />
