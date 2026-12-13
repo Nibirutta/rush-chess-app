@@ -10,6 +10,8 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { PlayerStatus } from '../../lobby';
 
+const CHANGE_STATUS_COOLDOWN_MS = 1000;
+
 interface GameMenuProps {
   onSignOut: () => Promise<void>;
   playerStatus: PlayerStatus | undefined;
@@ -70,7 +72,7 @@ export function GameMenu({
       isStatusChangeCoolingDownRef.current = false;
       cooldownTimeoutRef.current = null;
       setIsStatusChangeCoolingDown(false);
-    }, 1000);
+    }, CHANGE_STATUS_COOLDOWN_MS);
   };
 
   return (

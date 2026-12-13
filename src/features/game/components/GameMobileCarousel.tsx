@@ -5,6 +5,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { OnlinePlayer, LobbySocketStatus } from '../../lobby';
+import { GameChat } from './GameChat';
 import { GameOnlinePlayers } from './GameOnlinePlayers';
 
 const gameCards = [
@@ -61,14 +62,16 @@ export function GameMobileCarousel({
       aria-label="Tabuleiro, chat e pessoas online"
     >
       <div
-        className={`game-player-card game-carousel-card${activeCardIndex === 2 ? ' game-online-players-card' : ''}`}
+        className={`game-player-card game-carousel-card${activeCardIndex === 1 ? ' game-chat-card' : ''}${activeCardIndex === 2 ? ' game-online-players-card' : ''}`}
         role="group"
         aria-roledescription="slide"
         aria-label={`${activeCardIndex + 1} de ${gameCards.length}: ${activeCard.title}`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {activeCardIndex === 2 ? (
+        {activeCardIndex === 1 ? (
+          <GameChat />
+        ) : activeCardIndex === 2 ? (
           <GameOnlinePlayers
             onlinePlayers={onlinePlayers}
             currentPlayerId={currentPlayerId}
