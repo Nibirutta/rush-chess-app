@@ -22,7 +22,10 @@ export function GameScreen() {
       <SiteHeader />
       <div className="game-screen-content">
         <main className="game-layout">
-          <GamePlayerProfile profile={profile} />
+          <GamePlayerProfile
+            profile={profile}
+            playerStatus={currentPlayerStatus}
+          />
           <GameDesktopPanels />
           <GameMobileCarousel
             onlinePlayers={onlinePlayers}

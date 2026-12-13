@@ -34,6 +34,10 @@
   --color-shadow: rgb(74 74 74 / 12%);
   --color-overlay: rgb(74 74 74 / 18%);
   --color-focus-ring: rgb(177 177 177 / 25%);
+  --color-player-status-ready: #35c759;
+  --color-player-status-not-ready: #f2c744;
+  --color-player-status-awaiting: #f28c28;
+  --color-player-status-on-battle: #e34b4b;
 
   color: var(--color-text);
   font-family: Nunito, ui-rounded, 'Trebuchet MS', sans-serif;

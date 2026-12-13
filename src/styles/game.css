@@ -44,6 +44,27 @@
   border-radius: 1.25rem;
 }
 
+.game-player-rank[data-status] {
+  box-shadow: 0 0 1rem
+    color-mix(in srgb, var(--game-player-status-color) 45%, transparent);
+}
+
+.game-player-rank[data-status='READY'] {
+  --game-player-status-color: var(--color-player-status-ready);
+}
+
+.game-player-rank[data-status='NOT_READY'] {
+  --game-player-status-color: var(--color-player-status-not-ready);
+}
+
+.game-player-rank[data-status='AWAITING'] {
+  --game-player-status-color: var(--color-player-status-awaiting);
+}
+
+.game-player-rank[data-status='ON_BATTLE'] {
+  --game-player-status-color: var(--color-player-status-on-battle);
+}
+
 .game-player-details {
   display: grid;
   min-width: 0;
@@ -350,19 +371,19 @@
   }
 
   .game-online-player-status[data-status='READY'] {
-    background: #35c759;
+    background: var(--color-player-status-ready);
   }
 
   .game-online-player-status[data-status='NOT_READY'] {
-    background: #f2c744;
+    background: var(--color-player-status-not-ready);
   }
 
   .game-online-player-status[data-status='AWAITING'] {
-    background: #f28c28;
+    background: var(--color-player-status-awaiting);
   }
 
   .game-online-player-status[data-status='ON_BATTLE'] {
-    background: #e34b4b;
+    background: var(--color-player-status-on-battle);
   }
 
   .game-online-player-name {
