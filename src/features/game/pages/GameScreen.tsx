@@ -5,10 +5,16 @@ import { GameDesktopPanels } from '../components/GameDesktopPanels';
 import { GameMenu } from '../components/GameMenu';
 import { GameMobileCarousel } from '../components/GameMobileCarousel';
 import { GamePlayerProfile } from '../components/GamePlayerProfile';
+import { useLobbyMessages } from '../hooks/useLobbyMessages';
 import { useOnlinePlayers } from '../hooks/useOnlinePlayers';
 
 export function GameScreen() {
   const { profile, signOut } = useAuth();
+  const {
+    messages,
+    isLoading: areMessagesLoading,
+    error: messagesError,
+  } = useLobbyMessages();
   const {
     onlinePlayers,
     lobbyStatus,
@@ -32,6 +38,9 @@ export function GameScreen() {
             currentPlayerId={profile?.id}
             lobbyStatus={lobbyStatus}
             onChallenge={handleChallenge}
+            messages={messages}
+            areMessagesLoading={areMessagesLoading}
+            messagesError={messagesError}
           />
         </main>
         <GameMenu

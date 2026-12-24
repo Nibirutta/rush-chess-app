@@ -19,6 +19,9 @@ interface GameMobileCarouselProps {
   currentPlayerId: string | undefined;
   lobbyStatus: LobbySocketStatus;
   onChallenge: (player: OnlinePlayer) => void;
+  messages: string[];
+  areMessagesLoading: boolean;
+  messagesError: string | null;
 }
 
 export function GameMobileCarousel({
@@ -26,6 +29,9 @@ export function GameMobileCarousel({
   currentPlayerId,
   lobbyStatus,
   onChallenge,
+  messages,
+  areMessagesLoading,
+  messagesError,
 }: GameMobileCarouselProps) {
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -70,7 +76,11 @@ export function GameMobileCarousel({
         onTouchEnd={handleTouchEnd}
       >
         {activeCardIndex === 1 ? (
-          <GameChat />
+          <GameChat
+            messages={messages}
+            isLoading={areMessagesLoading}
+            error={messagesError}
+          />
         ) : activeCardIndex === 2 ? (
           <GameOnlinePlayers
             onlinePlayers={onlinePlayers}

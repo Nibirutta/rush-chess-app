@@ -5,12 +5,42 @@ import { useLobbySocket } from '../../lobby';
 
 const MESSAGE_COOLDOWN_MS = 1000;
 
-export function GameChat() {
+interface GameChatProps {
+  messages: string[];
+  isLoading: boolean;
+  error: string | null;
+}
+
+function renderMessage(message: string) {
+  const match = /^(\[[^\]]+\])([\s\S]*)$/.exec(message);
+
+  if (!match) {
+    return message;
+  }
+
+  return (
+    <>
+      <strong>{match[1]}</strong>
+      {match[2]}
+    </>
+  );
+}
+
+export function GameChat({ messages, isLoading, error }: GameChatProps) {
   const { socket, status } = useLobbySocket();
   const [message, setMessage] = useState('');
   const [isOnCooldown, setIsOnCooldown] = useState(false);
   const lastSentAt = useRef<number | null>(null);
   const cooldownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const messagesWindow = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const windowElement = messagesWindow.current;
+
+    if (windowElement) {
+      windowElement.scrollTop = windowElement.scrollHeight;
+    }
+  }, [messages]);
 
   useEffect(
     () => () => {
@@ -52,10 +82,29 @@ export function GameChat() {
     <div className="game-chat">
       <div
         className="game-chat-messages"
+        ref={messagesWindow}
         role="log"
         aria-label="Mensagens do chat"
         aria-live="polite"
-      />
+      >
+        <ul className="game-chat-message-list">
+          {messages.map((chatMessage, index) => (
+            <li className="game-chat-message" key={index}>
+              {renderMessage(chatMessage)}
+            </li>
+          ))}
+        </ul>
+        {isLoading && (
+          <p className="game-chat-status" role="status">
+            Carregando mensagens...
+          </p>
+        )}
+        {error && (
+          <p className="game-chat-error" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
       <form className="game-chat-input-bar" onSubmit={sendMessage}>
         <input
           className="game-chat-input"
