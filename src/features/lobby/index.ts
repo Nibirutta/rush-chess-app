@@ -1,4 +1,6 @@
 export {
+  cancelInvitePayloadSchema,
+  inviteCancelledNotificationSchema,
   inviteAcceptedNotificationSchema,
   inviteExpiredNotificationSchema,
   inviteNotificationSchema,
@@ -14,6 +16,8 @@ export {
   setPlayerStatusPayloadSchema,
 } from './schemas/lobby.schemas';
 export type {
+  CancelInvitePayload,
+  InviteCancelledNotification,
   InviteAcceptedNotification,
   InviteExpiredNotification,
   InviteNotification,

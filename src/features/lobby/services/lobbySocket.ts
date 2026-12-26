@@ -4,11 +4,13 @@ import { SocketPayloadValidationError } from '../../../lib/socket/socketErrors';
 import { listenValidated } from '../../../lib/socket/validatedListener';
 import { parseValidated } from '../../../lib/socket/validatedListener';
 import {
+  cancelInvitePayloadSchema,
   inviteResponsePayloadSchema,
   sendInvitePayloadSchema,
   sendMessagePayloadSchema,
   setPlayerStatusPayloadSchema,
   type InviteAcceptedNotification,
+  type InviteCancelledNotification,
   type InviteExpiredNotification,
   type InviteNotification,
   type InviteResponsePayload,
@@ -20,6 +22,7 @@ import {
   type SendMessagePayload,
 } from '../schemas/lobby.schemas';
 import {
+  inviteCancelledNotificationSchema,
   inviteAcceptedNotificationSchema,
   inviteExpiredNotificationSchema,
   inviteNotificationSchema,
@@ -39,11 +42,15 @@ export interface LobbySocketAdapter {
   socket: SocketConnection<LobbyServerEvents, LobbyClientEvents>;
   sendMessage(payload: SendMessagePayload): void;
   sendInvite(opponentID: string): void;
+  cancelInvite(inviteID: string): void;
   respondToInvite(payload: InviteResponsePayload): void;
   setPlayerStatus(ready: boolean): void;
   onOnlinePlayers(handler: (players: OnlinePlayer[]) => void): () => void;
   onMessage(handler: (message: LobbyMessage) => void): () => void;
   onInvite(handler: (invite: InviteNotification) => void): () => void;
+  onInviteCancelled(
+    handler: (notification: InviteCancelledNotification) => void,
+  ): () => void;
   onInviteAccepted(
     handler: (notification: InviteAcceptedNotification) => void,
   ): () => void;
@@ -81,6 +88,14 @@ export const createLobbySocket = ({
       });
       socket.emit('send_invite', payload);
     },
+    cancelInvite: (inviteID) => {
+      const payload = parseValidated(
+        'cancel_invite',
+        cancelInvitePayloadSchema,
+        { inviteID },
+      );
+      socket.emit('cancel_invite', payload);
+    },
     respondToInvite: (payload) =>
       socket.emit(
         'invite_response',
@@ -114,6 +129,14 @@ export const createLobbySocket = ({
         socket,
         'notify_invite',
         inviteNotificationSchema,
+        handler,
+        onValidationError,
+      ),
+    onInviteCancelled: (handler) =>
+      listenValidated(
+        socket,
+        'notify_invite_cancelled',
+        inviteCancelledNotificationSchema,
         handler,
         onValidationError,
       ),
