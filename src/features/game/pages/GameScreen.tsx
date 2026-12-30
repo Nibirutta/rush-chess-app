@@ -2,6 +2,7 @@ import { useAuth } from '../../auth';
 import { SiteFooter } from '../../../components/layout/SiteFooter';
 import { SiteHeader } from '../../../components/layout/SiteHeader';
 import { GameDesktopPanels } from '../components/GameDesktopPanels';
+import { GameInviteDialog } from '../components/GameInviteDialog';
 import { GameMenu } from '../components/GameMenu';
 import { GameMobileCarousel } from '../components/GameMobileCarousel';
 import { GamePlayerProfile } from '../components/GamePlayerProfile';
@@ -51,6 +52,7 @@ export function GameScreen() {
         />
       </div>
       <SiteFooter />
+      <GameInviteDialog currentPlayerNickname={profile?.nickname} />
     </div>
   );
 }

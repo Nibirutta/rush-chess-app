@@ -28,6 +28,146 @@
   display: none;
 }
 
+.game-invite-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+}
+
+.game-invite-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(2px);
+}
+
+.game-invite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(2.5rem, 7vw, 3.5rem) clamp(1rem, 5vw, 2rem);
+  text-align: center;
+  background: var(--color-surface-card);
+  border: 2px solid var(--color-border);
+  border-radius: 2rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+}
+
+.game-invite-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  place-items: center;
+  background: var(--color-surface-menu);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.game-invite-close:hover,
+.game-invite-close:focus-visible {
+  color: var(--color-text-alt);
+  background: var(--color-surface-menu-hover);
+}
+
+.game-invite-close:focus-visible,
+.game-invite-action:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+.game-invite-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  font-weight: 900;
+}
+
+.game-invite-participants {
+  display: flex;
+  text-transform: uppercase;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.game-invite-participants strong {
+  flex: 0 0 auto;
+  color: var(--color-text-alt);
+  font-size: 1.15em;
+}
+
+.game-invite-actions {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.game-invite-action {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  color: var(--color-text);
+  cursor: pointer;
+  background: var(--color-surface-menu);
+  border: 2px solid var(--color-border);
+  border-radius: 1rem;
+  font-weight: 800;
+}
+
+.game-invite-action:hover {
+  background: var(--color-surface-menu-hover);
+}
+
+.game-invite-action-accept .game-invite-action-icon {
+  color: var(--color-player-status-ready);
+}
+
+.game-invite-action-decline .game-invite-action-icon {
+  color: var(--color-player-status-on-battle);
+}
+
+.game-invite-action-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  background: var(--color-page-background);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.game-invite-countdown {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.game-invite-countdown strong {
+  color: var(--color-text-alt);
+  font-variant-numeric: tabular-nums;
+}
+
 .game-desktop-panels {
   display: none;
 }
