@@ -11,6 +11,12 @@ export {
   promotionPieceSchema,
 } from './schemas/match.schemas';
 export { createMatchSocket } from './services/matchSocket';
+export { MatchSocketProvider } from './matchSocketProvider';
+export {
+  useMatchSocket,
+  type MatchSocketContextValue,
+  type MatchSocketStatus,
+} from './matchSocketContext';
 export type {
   MatchSocketAdapter,
   MatchSocketOptions,
