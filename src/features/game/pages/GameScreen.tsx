@@ -1,4 +1,5 @@
 import { useAuth } from '../../auth';
+import { useMatchSocket } from '../../match';
 import { SiteFooter } from '../../../components/layout/SiteFooter';
 import { SiteHeader } from '../../../components/layout/SiteHeader';
 import { GameDesktopPanels } from '../components/GameDesktopPanels';
@@ -11,6 +12,7 @@ import { useOnlinePlayers } from '../hooks/useOnlinePlayers';
 
 export function GameScreen() {
   const { profile, signOut } = useAuth();
+  const { role: matchRole } = useMatchSocket();
   const {
     messages,
     isLoading: areMessagesLoading,
@@ -49,6 +51,7 @@ export function GameScreen() {
           playerStatus={currentPlayerStatus}
           canTogglePlayerStatus={lobbyStatus === 'connected'}
           onTogglePlayerStatus={togglePlayerStatus}
+          isMatchParticipant={matchRole === 'participant'}
         />
       </div>
       <SiteFooter />

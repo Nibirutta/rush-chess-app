@@ -10,6 +10,7 @@ import {
   type MatchSocketContextValue,
   type MatchSocketStatus,
 } from './matchSocketContext';
+import type { MatchRole } from './schemas/match.schemas';
 
 const ACTIVE_MATCH_STORAGE_KEY = 'rush-chess:active-match-id';
 
@@ -25,6 +26,11 @@ export function MatchSocketProvider({ children }: PropsWithChildren) {
     socket: MatchSocketAdapter;
     status: MatchSocketStatus;
     error?: Error;
+  } | null>(null);
+  const [matchRole, setMatchRole] = useState<{
+    accessToken: string;
+    matchID: string;
+    role: MatchRole;
   } | null>(null);
 
   useEffect(() => {
@@ -92,6 +98,9 @@ export function MatchSocketProvider({ children }: PropsWithChildren) {
     );
     const unsubscribeInvalidMatch =
       matchSocket.onInvalidMatch(clearActiveMatch);
+    const unsubscribeLoadMatch = matchSocket.onLoadMatch(({ role }) => {
+      setMatchRole({ accessToken, matchID, role });
+    });
 
     connectionSocket.on('connect', handleConnect);
     connectionSocket.on('disconnect', handleDisconnect);
@@ -101,6 +110,7 @@ export function MatchSocketProvider({ children }: PropsWithChildren) {
     return () => {
       unsubscribeFinishedMatch();
       unsubscribeInvalidMatch();
+      unsubscribeLoadMatch();
       connectionSocket.off('connect', handleConnect);
       connectionSocket.off('disconnect', handleDisconnect);
       connectionSocket.off('connect_error', handleConnectError);
@@ -120,13 +130,19 @@ export function MatchSocketProvider({ children }: PropsWithChildren) {
     () => ({
       socket: activeConnection?.socket ?? null,
       matchID: isAuthenticated ? matchID : null,
+      role:
+        isAuthenticated &&
+        matchRole?.accessToken === accessToken &&
+        matchRole.matchID === matchID
+          ? matchRole.role
+          : null,
       status:
         !isAuthenticated || !matchID
           ? 'idle'
           : (activeConnection?.status ?? 'connecting'),
       error: activeConnection?.error,
     }),
-    [activeConnection, isAuthenticated, matchID],
+    [accessToken, activeConnection, isAuthenticated, matchID, matchRole],
   );
 
   return (

@@ -17,6 +17,7 @@ interface GameMenuProps {
   playerStatus: PlayerStatus | undefined;
   canTogglePlayerStatus: boolean;
   onTogglePlayerStatus: () => void;
+  isMatchParticipant: boolean;
 }
 
 export function GameMenu({
@@ -24,6 +25,7 @@ export function GameMenu({
   playerStatus,
   canTogglePlayerStatus,
   onTogglePlayerStatus,
+  isMatchParticipant,
 }: GameMenuProps) {
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
   const [isStatusChangeCoolingDown, setIsStatusChangeCoolingDown] =
@@ -111,11 +113,19 @@ export function GameMenu({
           />
           <span>{statusLabel}</span>
         </button>
-        <button className="game-menu-action" type="button" disabled>
+        <button
+          className="game-menu-action"
+          type="button"
+          disabled={!isMatchParticipant}
+        >
           <FontAwesomeIcon icon={faHandshake} aria-hidden="true" />
           <span>Pedir empate</span>
         </button>
-        <button className="game-menu-action" type="button" disabled>
+        <button
+          className="game-menu-action"
+          type="button"
+          disabled={!isMatchParticipant}
+        >
           <FontAwesomeIcon icon={faFlag} aria-hidden="true" />
           <span>Desistir</span>
         </button>

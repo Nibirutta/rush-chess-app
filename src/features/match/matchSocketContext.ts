@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { MatchSocketAdapter } from './services/matchSocket';
+import type { MatchRole } from './schemas/match.schemas';
 
 export type MatchSocketStatus =
   'idle' | 'connecting' | 'connected' | 'disconnected' | 'error';
@@ -7,6 +8,7 @@ export type MatchSocketStatus =
 export interface MatchSocketContextValue {
   socket: MatchSocketAdapter | null;
   matchID: string | null;
+  role: MatchRole | null;
   status: MatchSocketStatus;
   error?: Error;
 }
