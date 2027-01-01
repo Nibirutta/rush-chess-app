@@ -12,7 +12,7 @@ import { useOnlinePlayers } from '../hooks/useOnlinePlayers';
 
 export function GameScreen() {
   const { profile, signOut } = useAuth();
-  const { role: matchRole } = useMatchSocket();
+  const { role: matchRole, socket: matchSocket } = useMatchSocket();
   const {
     messages,
     isLoading: areMessagesLoading,
@@ -52,6 +52,11 @@ export function GameScreen() {
           canTogglePlayerStatus={lobbyStatus === 'connected'}
           onTogglePlayerStatus={togglePlayerStatus}
           isMatchParticipant={matchRole === 'participant'}
+          onRequestSurrender={() => {
+            if (matchRole === 'participant') {
+              matchSocket?.requestSurrender();
+            }
+          }}
         />
       </div>
       <SiteFooter />

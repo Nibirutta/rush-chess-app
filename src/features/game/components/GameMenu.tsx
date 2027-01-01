@@ -18,6 +18,7 @@ interface GameMenuProps {
   canTogglePlayerStatus: boolean;
   onTogglePlayerStatus: () => void;
   isMatchParticipant: boolean;
+  onRequestSurrender: () => void;
 }
 
 export function GameMenu({
@@ -26,6 +27,7 @@ export function GameMenu({
   canTogglePlayerStatus,
   onTogglePlayerStatus,
   isMatchParticipant,
+  onRequestSurrender,
 }: GameMenuProps) {
   const [isMenuExpanded, setIsMenuExpanded] = useState(false);
   const [isStatusChangeCoolingDown, setIsStatusChangeCoolingDown] =
@@ -125,6 +127,10 @@ export function GameMenu({
           className="game-menu-action"
           type="button"
           disabled={!isMatchParticipant}
+          onClick={(event) => {
+            event.stopPropagation();
+            onRequestSurrender();
+          }}
         >
           <FontAwesomeIcon icon={faFlag} aria-hidden="true" />
           <span>Desistir</span>
