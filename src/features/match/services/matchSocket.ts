@@ -8,12 +8,14 @@ import {
   boardPositionSchema,
   finishedMatchSchema,
   getAvailableMovesPayloadSchema,
+  matchLoadPayloadSchema,
   makeMovePayloadSchema,
   matchSchema,
   type BoardPosition,
   type FinishedMatch,
   type Match,
   type MatchClientEvents,
+  type MatchLoadPayload,
   type MatchServerEvents,
   type PromotionPiece,
 } from '../schemas/match.schemas';
@@ -36,7 +38,7 @@ export interface MatchSocketAdapter {
   requestDraw(): void;
   requestSurrender(): void;
   leaveMatch(): void;
-  onLoadMatch(handler: (match: Match) => void): () => void;
+  onLoadMatch(handler: (payload: MatchLoadPayload) => void): () => void;
   onMatchUpdate(handler: (match: Match) => void): () => void;
   onAvailableMoves(handler: (moves: BoardPosition[]) => void): () => void;
   onPlayerInCheck(handler: (positions: BoardPosition[]) => void): () => void;
@@ -83,7 +85,7 @@ export const createMatchSocket = ({
       listenValidated(
         socket,
         'notify_load_match',
-        matchSchema,
+        matchLoadPayloadSchema,
         handler,
         onValidationError,
       ),

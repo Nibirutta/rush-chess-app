@@ -22,6 +22,13 @@ export const matchSchema = z.object({
   drawAvailable: z.boolean(),
 });
 
+export const matchRoleSchema = z.enum(['participant', 'spectator']);
+
+export const matchLoadPayloadSchema = z.object({
+  match: matchSchema,
+  role: matchRoleSchema,
+});
+
 export const getAvailableMovesPayloadSchema = z.object({
   piecePosition: boardPositionSchema,
 });
@@ -60,7 +67,9 @@ export type MatchState = z.infer<typeof matchStateSchema>;
 export type ChessColor = z.infer<typeof chessColorSchema>;
 export type PromotionPiece = z.infer<typeof promotionPieceSchema>;
 export type BoardPosition = z.infer<typeof boardPositionSchema>;
+export type MatchRole = z.infer<typeof matchRoleSchema>;
 export type Match = z.infer<typeof matchSchema>;
+export type MatchLoadPayload = z.infer<typeof matchLoadPayloadSchema>;
 export type GetAvailableMovesPayload = z.infer<
   typeof getAvailableMovesPayloadSchema
 >;
@@ -78,7 +87,7 @@ export interface MatchClientEvents {
 }
 
 export interface MatchServerEvents {
-  notify_load_match: (payload: Match) => void;
+  notify_load_match: (payload: MatchLoadPayload) => void;
   notify_match_update: (payload: Match) => void;
   notify_available_moves: (moves: BoardPosition[]) => void;
   notify_player_in_check: (attackingPositions: BoardPosition[]) => void;

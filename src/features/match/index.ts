@@ -4,10 +4,12 @@ export {
   drawTypeSchema,
   finishedMatchSchema,
   getAvailableMovesPayloadSchema,
+  matchLoadPayloadSchema,
   makeMovePayloadSchema,
   matchFinishedReasonSchema,
   matchSchema,
   matchStateSchema,
+  matchRoleSchema,
   promotionPieceSchema,
 } from './schemas/match.schemas';
 export { createMatchSocket } from './services/matchSocket';
@@ -31,6 +33,8 @@ export type {
   Match,
   MatchClientEvents,
   MatchFinishedReason,
+  MatchLoadPayload,
+  MatchRole,
   MatchServerEvents,
   MatchState,
   PromotionPiece,
